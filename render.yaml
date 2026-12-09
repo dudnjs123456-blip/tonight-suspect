@@ -1,0 +1,14 @@
+# Render 블루프린트: 서버 하나가 Socket.IO와 빌드된 클라이언트를 함께 서빙
+services:
+  - type: web
+    name: tonight-suspect
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: ANTHROPIC_API_KEY
+        sync: false
