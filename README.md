@@ -25,6 +25,7 @@ npm run dev          # 서버(3001) + 클라이언트(5173) 동시 실행
 `npm install && npm run build` → `npm start`로 서버 하나가 게임 서버와 화면을 함께 서빙합니다.
 `ANTHROPIC_API_KEY`는 배포 때 입력(비워 두면 fallback 답변). 무료 인스턴스는 15분간 접속이 없으면 잠들고,
 깨어날 때 1분 정도 걸리며 진행 중이던 방은 사라집니다.
+Render GitHub 앱이 이 저장소에 설치되어 있어서 `main`에 push하면 자동으로 다시 배포됩니다.
 
 ## 구조
 
