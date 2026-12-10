@@ -125,7 +125,7 @@ export default function SearchScreen() {
         <div className="actions">
           {nearby.map((e) => (
             <button key={e.id} className="btn primary" onClick={() => send('investigate', { evidenceId: e.id })}>
-              🔍 조사하기
+              🔍 조사하기{nearby.length > 1 && <span className="dir"> · {direction(e.x - x, e.y - y)}</span>}
             </button>
           ))}
           {actions.map((a) => (
@@ -203,4 +203,12 @@ export default function SearchScreen() {
       </div>
     </div>
   );
+}
+
+/** 증거가 여럿 붙어 있을 때 버튼을 구분하는 방향 표시 (이름은 조사 전이라 숨김). */
+function direction(dx: number, dy: number): string {
+  if (dx === 0 && dy === 0) return '발밑';
+  const v = dy < 0 ? '위' : dy > 0 ? '아래' : '';
+  const h = dx < 0 ? '왼쪽' : dx > 0 ? '오른쪽' : '';
+  return v && h ? `${h} ${v}` : v ? (dy < 0 ? '위쪽' : '아래쪽') : h;
 }
