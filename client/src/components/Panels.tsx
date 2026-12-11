@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { EvidenceCard, GameView } from '../../../shared/types';
 import { send, useGame } from '../context';
 import MapView from './MapView';
+import { Portrait } from './Avatar';
 
 export function RoleCard({ full = true }: { full?: boolean }) {
   const { view } = useGame();
@@ -10,7 +11,7 @@ export function RoleCard({ full = true }: { full?: boolean }) {
   return (
     <div className="card role-card" style={{ borderColor: r.color }}>
       <div className="role-head">
-        <span className="dot" style={{ background: r.color }} />
+        <Portrait avatar={r.avatar} color={r.color} size={64} />
         <div>
           <h2>{r.name}</h2>
           <div className="muted">{r.role}</div>
@@ -53,7 +54,7 @@ export function PeopleList() {
         const player = view.players.find((p) => p.characterId === c.id);
         return (
           <li key={c.id} className="card person">
-            <span className="dot" style={{ background: c.color }} />
+            <Portrait avatar={c.avatar} color={c.color} size={44} />
             <div>
               <div>
                 <strong>{c.name}</strong> <span className="muted">· {c.role}</span>

@@ -4,6 +4,7 @@ import { send, useGame } from '../context';
 import MapView, { MapLegend } from './MapView';
 import { EvidenceList, HostButton, PeopleList, RoleCard, Tabs, WitnessLog } from './Panels';
 import TopBar from './TopBar';
+import { Portrait } from './Avatar';
 
 type Tab = 'role' | 'evidence' | 'witness' | 'people';
 const STEP_MS = 130;
@@ -153,7 +154,10 @@ export default function SearchScreen() {
 
       {nearWitness && (
         <div className="card witness-box">
-          <strong>🛎 {view.witness.name}</strong>
+          <div className="witness-head">
+            <Portrait avatar={view.witness.avatar} color="#5a1418" size={44} />
+            <strong>{view.witness.name}</strong>
+          </div>
           {myPending ? (
             <p className="a">
               {stream ?? '…'}

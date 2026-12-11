@@ -37,6 +37,7 @@
       "secret": "회사 돈 300원을 횡령했다. 장부를 고쳐 숨겨 왔다.",
       "alibi": "9시부터 10시까지 서재에서 장부를 정리했다.",
       "color": "#5b9bd5",
+      "avatar": { "skin": "#f1d2b6", "hair": "bob", "hairColor": "#1d1512", "outfit": "blouse", "outfitColor": "#2f4a6b", "props": ["ledger"] },
       "start": [2, 2],
       "isCulprit": false
     },
@@ -49,6 +50,7 @@
       "secret": "도박빚이 있다. 방에 도박장 차용증이 숨겨져 있다.",
       "alibi": "9시 반부터 1층 라운지에서 피아노를 쳤다.",
       "color": "#e0a030",
+      "avatar": { "skin": "#efcfae", "hair": "slick", "hairColor": "#17110d", "outfit": "suit", "outfitColor": "#4a3a24", "props": ["ring"] },
       "start": [7, 2],
       "isCulprit": false
     },
@@ -61,6 +63,7 @@
       "secret": "6년 전 수술 실수로 환자를 죽게 했다. 한기택이 내일 경찰에 폭로하려 하자, 9시 40분 특실에 들러 위스키에 비소를 탔다.",
       "alibi": "(거짓말) 9시부터 10시까지 내 방에서 잤다.",
       "color": "#7cb87c",
+      "avatar": { "skin": "#e9c6a4", "hair": "short", "hairColor": "#5a5048", "outfit": "coat", "outfitColor": "#26231f", "glasses": true, "props": ["bag"] },
       "start": [2, 9],
       "isCulprit": true,
       "culpritBrief": "당신이 범인입니다. 9시 40분 위스키에 비소를 탔습니다. 거짓 알리바이를 지키고, 수사 중 몰래 증거를 조작해 의심을 다른 사람에게 돌리세요. 투표에서 최다 득표만 피하면 당신의 승리입니다."
@@ -74,6 +77,7 @@
       "secret": "피해자와 몰래 만나는 사이였다. 9시 40분 특실에 차를 가져다주었다가 크게 다퉜다.",
       "alibi": "9시 40분 차를 가져다준 뒤 내 방에 있었다.",
       "color": "#d9534f",
+      "avatar": { "skin": "#f4d6c0", "hair": "wave", "hairColor": "#2a1712", "outfit": "dress", "outfitColor": "#b3262a", "props": ["pearls"] },
       "start": [7, 9],
       "isCulprit": false
     }
@@ -122,6 +126,7 @@
   ],
   "witness": {
     "name": "벨보이 막동이",
+    "avatar": { "skin": "#f2d0b0", "hair": "short", "hairColor": "#1a120c", "outfit": "uniform", "outfitColor": "#8e1f24", "hat": "bellboy" },
     "pos": [10, 9],
     "personality": "열일곱 살 벨보이. 눈치 빠르고 수다스럽지만 겁이 많다. 손님들에게 깍듯하게 존댓말을 쓰고, 말끝을 흐리는 버릇이 있다.",
     "knows": [

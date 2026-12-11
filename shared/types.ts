@@ -39,6 +39,19 @@ export interface PlayerInfo {
   voted: boolean;
 }
 
+/** 초상화 생김새. 사건 JSON 에 함께 적는다. */
+export interface AvatarSpec {
+  skin: string;
+  hair: 'bob' | 'slick' | 'short' | 'wave';
+  hairColor: string;
+  outfit: 'blouse' | 'suit' | 'coat' | 'dress' | 'uniform';
+  outfitColor: string;
+  glasses?: boolean;
+  hat?: 'bellboy';
+  /** 큰 초상화에서만 보이는 소품 */
+  props?: ('ledger' | 'ring' | 'bag' | 'pearls')[];
+}
+
 export interface PublicCharacter {
   id: string;
   name: string;
@@ -46,6 +59,7 @@ export interface PublicCharacter {
   look: string;
   publicFact: string;
   color: string;
+  avatar?: AvatarSpec;
   /** 이 캐릭터를 맡은 플레이어 닉네임. null이면 NPC */
   playedBy: string | null;
 }
@@ -68,6 +82,7 @@ export interface MyRole {
   secret: string;
   alibi: string;
   color: string;
+  avatar?: AvatarSpec;
   isCulprit: boolean;
   culpritBrief: string | null;
   culpritActions: CulpritActionView[];
@@ -123,6 +138,7 @@ export interface WitnessEntry {
 
 export interface WitnessView {
   name: string;
+  avatar?: AvatarSpec;
   x: number;
   y: number;
   canAsk: boolean;

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { MapData } from '../../shared/types';
+import type { AvatarSpec, MapData } from '../../shared/types';
 import { zoneAt } from '../../shared/map';
 
 // server/cases/*.json 의 형식. 나중에 AI가 이 형식으로 새 사건을 만든다.
@@ -17,6 +17,7 @@ export interface CaseCharacter {
   secret: string;
   alibi: string;
   color: string;
+  avatar?: AvatarSpec;
   start: Pos;
   isCulprit: boolean;
   culpritBrief?: string;
@@ -51,6 +52,7 @@ export interface CaseCulpritAction {
 
 export interface CaseWitness {
   name: string;
+  avatar?: AvatarSpec;
   pos: Pos;
   personality: string;
   knows: string[];

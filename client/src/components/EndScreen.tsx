@@ -1,5 +1,6 @@
 import { send, useGame } from '../context';
 import TopBar from './TopBar';
+import { Portrait } from './Avatar';
 
 export default function EndScreen() {
   const { view } = useGame();
@@ -52,7 +53,7 @@ export default function EndScreen() {
       <ul className="people">
         {r.characters.map((c) => (
           <li key={c.id} className={`card person ${c.isCulprit ? 'culprit' : ''}`}>
-            <span className="dot" style={{ background: c.color }} />
+            <Portrait avatar={c.avatar} color={c.color} size={44} />
             <div>
               <strong>{c.name}</strong> <span className="muted small">{c.playedBy ? `🎭 ${c.playedBy}` : 'NPC'}</span>
               {c.isCulprit && <span className="badge danger">범인</span>}

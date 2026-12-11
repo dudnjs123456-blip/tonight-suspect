@@ -2,6 +2,7 @@ import { send, useGame } from '../context';
 import { CaseFile } from './MeetingScreen';
 import { HostButton, RewindMap } from './Panels';
 import TopBar from './TopBar';
+import { Portrait } from './Avatar';
 
 export default function VoteScreen() {
   const { view } = useGame();
@@ -22,7 +23,7 @@ export default function VoteScreen() {
               className={`card vote-card ${myVote === c.id ? 'selected' : ''}`}
               onClick={() => send('vote', { characterId: c.id })}
             >
-              <span className="dot big" style={{ background: c.color }} />
+              <Portrait avatar={c.avatar} color={c.color} size={56} />
               <span>
                 <strong>{c.name}</strong>
                 <span className="muted small"> · {c.role}</span>

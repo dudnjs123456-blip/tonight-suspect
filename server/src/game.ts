@@ -418,6 +418,7 @@ export class Room {
       id: c.id,
       name: c.name,
       role: c.role,
+      avatar: c.avatar,
       look: c.look,
       publicFact: c.publicFact,
       color: c.color,
@@ -497,6 +498,7 @@ export class Room {
         secret: c.secret,
         alibi: c.alibi,
         color: c.color,
+        avatar: c.avatar,
         isCulprit: c.isCulprit,
         culpritBrief: c.isCulprit ? (c.culpritBrief ?? null) : null,
         culpritActions: actions,
@@ -560,6 +562,7 @@ export class Room {
       },
       witness: {
         name: d.witness.name,
+        avatar: d.witness.avatar,
         x: d.witness.pos[0],
         y: d.witness.pos[1],
         canAsk: this.canAskWitness(p),

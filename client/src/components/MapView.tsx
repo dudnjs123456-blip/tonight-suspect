@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { GameView, MapData, Trace } from '../../../shared/types';
 import { isDoor, zoneAt } from '../../../shared/map';
+import { AvatarArt } from './Avatar';
 
 interface Props {
   view: GameView;
@@ -207,13 +208,13 @@ export default function MapView({ view, traces = [], onCellTap, fog = false }: P
         );
       })}
 
-      {/* 벨보이: 붉은 제복 + 놋쇠 단추 */}
+      {/* 벨보이 증인: 사각 놋쇠 액자 초상화 */}
       <g transform={`translate(${view.witness.x + 0.5} ${view.witness.y + 0.5})`}>
-        <ellipse cy={0.38} rx={0.36} ry={0.1} fill="rgba(0,0,0,0.45)" />
-        <rect x={-0.4} y={-0.4} width={0.8} height={0.8} rx={0.14} fill="#7a1f24" stroke="#d9b061" strokeWidth={0.06} />
-        <text className="token-text" fill="#f6e2ad" dy={0.15}>
-          벨
-        </text>
+        <ellipse cy={0.4} rx={0.36} ry={0.1} fill="rgba(0,0,0,0.45)" />
+        <rect x={-0.44} y={-0.44} width={0.88} height={0.88} rx={0.12} fill="#5a1418" stroke="#d9b061" strokeWidth={0.06} />
+        <g transform="scale(0.4)">
+          <AvatarArt avatar={view.witness.avatar} backdrop="#5a1418" detail={false} zoom />
+        </g>
       </g>
 
       {view.tokens.map((t, i) => {
@@ -230,16 +231,22 @@ export default function MapView({ view, traces = [], onCellTap, fog = false }: P
           >
             <ellipse cy={0.36} rx={0.34} ry={0.1} fill="rgba(0,0,0,0.5)" />
             {isMe && <circle r={0.5} fill="none" stroke="#ecd08f" strokeWidth={0.04} opacity={0.7} />}
+            <g transform="scale(0.4)">
+              <AvatarArt avatar={c.avatar} backdrop={c.color} detail={false} zoom />
+            </g>
             <circle
-              r={0.4}
-              fill={c.color}
+              r={0.41}
+              fill="none"
               stroke={isMe ? '#fff6dd' : t.isNpc ? '#d8c8a8' : '#1a120c'}
-              strokeWidth={isMe ? 0.09 : 0.05}
+              strokeWidth={isMe ? 0.08 : 0.05}
               strokeDasharray={t.isNpc ? '0.12 0.08' : undefined}
             />
-            <text className="token-text" fill="#1a120c" dy={0.15}>
-              {c.name[0]}
-            </text>
+            <g transform="translate(0.3 0.3)">
+              <circle r={0.17} fill={c.color} stroke="#1a120c" strokeWidth={0.04} />
+              <text className="token-badge" dy={0.075}>
+                {c.name[0]}
+              </text>
+            </g>
           </g>
         );
       })}

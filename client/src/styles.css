@@ -981,3 +981,30 @@ input::placeholder {
   font-size: 13px;
   padding: 4px;
 }
+
+/* ---- 인물 초상화 ---- */
+.portrait {
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+}
+.person .portrait {
+  margin-top: 2px;
+}
+.token-badge {
+  font-family: var(--serif);
+  font-size: 0.2px;
+  font-weight: 800;
+  text-anchor: middle;
+  fill: #1a120c;
+  pointer-events: none;
+}
+.witness-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.witness-head strong {
+  font-family: var(--serif);
+  font-size: 16px;
+}
